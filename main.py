@@ -128,7 +128,10 @@ def get_html(url):
 
     response = requests.get(url, headers=headers, timeout=25)
     response.raise_for_status()
-    return response.text
+    try:
+        return response.content.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        return response.text
 
 
 # =========================
